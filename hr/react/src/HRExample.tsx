@@ -15,7 +15,7 @@ import type {
 import {
   AllCommunityModule,
   ModuleRegistry,
-  ValidationModule,
+  enableDevValidations,
 } from "ag-grid-community";
 import {
   ExcelExportModule,
@@ -36,9 +36,12 @@ import { StatusCellRenderer } from "./cell-renderers/StatusCellRenderer";
 import { TagCellRenderer } from "./cell-renderers/TagCellRenderer";
 import { getData } from "./data";
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 ModuleRegistry.registerModules([
   AllCommunityModule,
-  ValidationModule,
   ExcelExportModule,
   MasterDetailModule,
   RowGroupingModule,

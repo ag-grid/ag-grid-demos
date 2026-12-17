@@ -182,9 +182,6 @@ const desktopDefaultCols: (ColDef<RowItem> | ColGroupDef<RowItem>)[] = [
             },
             {
               filter: "agSetColumnFilter",
-              filterParams: {
-                buttons: ["reset"],
-              },
             },
           ],
         },
@@ -224,7 +221,7 @@ const desktopDefaultCols: (ColDef<RowItem> | ColGroupDef<RowItem>)[] = [
           filterList: true,
           highlightMatch: true,
         },
-        tooltipField: "game.name",
+        tooltip: true,
         cellClass: () => "alphabet",
         filterParams: {
           filters: [
@@ -234,9 +231,6 @@ const desktopDefaultCols: (ColDef<RowItem> | ColGroupDef<RowItem>)[] = [
             },
             {
               filter: "agSetColumnFilter",
-              filterParams: {
-                buttons: ["reset"],
-              },
             },
           ],
         },

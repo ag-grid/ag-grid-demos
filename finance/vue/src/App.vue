@@ -14,7 +14,7 @@ import {
   type ColDef,
   type GetRowIdParams,
   ModuleRegistry,
-  ValidationModule,
+  enableDevValidations,
   type ValueFormatterFunc,
   type ValueGetterParams,
 } from "ag-grid-community";
@@ -40,9 +40,12 @@ import { getData } from "./data";
 const DEFAULT_UPDATE_INTERVAL = 60;
 const PERCENTAGE_CHANGE = 20;
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 ModuleRegistry.registerModules([
   AllCommunityModule,
-  ValidationModule,
   AdvancedFilterModule,
   ColumnsToolPanelModule,
   ExcelExportModule,

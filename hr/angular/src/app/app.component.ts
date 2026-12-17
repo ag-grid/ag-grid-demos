@@ -6,7 +6,7 @@ import {
   type ColDef,
   type GetDataPath,
   ModuleRegistry,
-  ValidationModule,
+  enableDevValidations,
   type ValueFormatterFunc,
   type ValueFormatterParams,
 } from "ag-grid-community";
@@ -26,9 +26,12 @@ import { StatusCellRendererComponent } from "./cell-renderers/status-cell-render
 import { TagCellRendererComponent } from "./cell-renderers/tag-cell-renderer.component";
 import { getData } from "./data";
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 ModuleRegistry.registerModules([
   AllCommunityModule,
-  ValidationModule,
   ExcelExportModule,
   MasterDetailModule,
   RowGroupingModule,

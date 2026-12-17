@@ -23,7 +23,7 @@ import type {
 } from "ag-grid-community";
 import {
   AllCommunityModule,
-  ValidationModule,
+  enableDevValidations,
   themeAlpine,
   themeBalham,
   themeMaterial,
@@ -74,9 +74,12 @@ const themeMap: Record<string, Theme> = {
   quartz: themeQuartz,
 };
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 const modules = [
   AllCommunityModule,
-  ValidationModule,
   ClipboardModule,
   ColumnsToolPanelModule,
   ExcelExportModule,

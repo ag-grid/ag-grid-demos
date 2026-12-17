@@ -14,7 +14,7 @@ import type {
 import {
   AllCommunityModule,
   ModuleRegistry,
-  ValidationModule,
+  enableDevValidations,
 } from "ag-grid-community";
 import {
   ExcelExportModule,
@@ -24,9 +24,12 @@ import {
 } from "ag-grid-enterprise";
 import { getData } from "./data";
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 ModuleRegistry.registerModules([
   AllCommunityModule,
-  ValidationModule,
   ExcelExportModule,
   SetFilterModule,
   MultiFilterModule,

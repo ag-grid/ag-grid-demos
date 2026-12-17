@@ -7,7 +7,7 @@ import {
   type ValueFormatterFunc,
   type ValueFormatterParams,
   type ICellRendererParams,
-  ValidationModule,
+  enableDevValidations,
 } from "ag-grid-community";
 import {
   ExcelExportModule,
@@ -21,9 +21,12 @@ import {
 import "./styles.css";
 import { getData } from "./data";
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 ModuleRegistry.registerModules([
   AllCommunityModule,
-  ValidationModule,
   ExcelExportModule,
   MasterDetailModule,
   RowGroupingModule,

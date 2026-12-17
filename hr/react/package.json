@@ -13,9 +13,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "ag-grid-community": "36.0.2",
-    "ag-grid-enterprise": "36.0.2",
-    "ag-grid-react": "36.0.2",
+    "ag-grid-community": "37.0.0",
+    "ag-grid-enterprise": "37.0.0",
+    "ag-grid-react": "37.0.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3"
   },

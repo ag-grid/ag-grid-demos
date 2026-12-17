@@ -8,7 +8,7 @@ import {
   type ValueFormatterFunc,
   type ValueGetterParams,
   type ICellRendererParams,
-  ValidationModule,
+  enableDevValidations,
 } from "ag-grid-community";
 import {
   AdvancedFilterModule,
@@ -33,9 +33,12 @@ import { getData } from "./data";
 const DEFAULT_UPDATE_INTERVAL = 60;
 const PERCENTAGE_CHANGE = 20;
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 ModuleRegistry.registerModules([
   AllCommunityModule,
-  ValidationModule,
   AdvancedFilterModule,
   ColumnsToolPanelModule,
   ExcelExportModule,

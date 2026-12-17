@@ -6,7 +6,7 @@ import {
   type ColDef,
   type GetDataPath,
   ModuleRegistry,
-  ValidationModule,
+  enableDevValidations,
   type ValueFormatterFunc,
   type ValueFormatterParams,
 } from "ag-grid-community";
@@ -21,9 +21,12 @@ import {
 } from "ag-grid-enterprise";
 import { getData } from "./data";
 
+if (import.meta.env.DEV) {
+  enableDevValidations();
+}
+
 ModuleRegistry.registerModules([
   AllCommunityModule,
-  ValidationModule,
   ExcelExportModule,
   MasterDetailModule,
   RowGroupingModule,

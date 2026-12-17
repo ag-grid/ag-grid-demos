@@ -13,10 +13,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "ag-charts-community": "14.0.2",
-    "ag-charts-enterprise": "14.0.2",
-    "ag-grid-community": "36.0.2",
-    "ag-grid-enterprise": "36.0.2"
+    "ag-charts-community": "15.0.0",
+    "ag-charts-enterprise": "15.0.0",
+    "ag-grid-community": "37.0.0",
+    "ag-grid-enterprise": "37.0.0"
   },
   "devDependencies": {
     "oxlint": "^1.41.0",
